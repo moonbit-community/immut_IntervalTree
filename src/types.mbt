@@ -58,7 +58,7 @@ pub impl[V : Show, D : Show] Show for Node[V, D] with output(self, logger) {
       None => logger.write_string("None")
       Some(node) => {
         logger.write_string("Some(")
-        node.output(logger)
+        Show::output(node, logger)
         logger.write_string(")")
       }
     }
