@@ -18,10 +18,11 @@
 
 ///|
 /// Represents an interval with low and high endpoints
+#derive(Eq, Debug)
 pub(all) struct Interval[T] {
   low : T // 区间低端点
   high : T // 区间高端点
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl[T : Show] Show for Interval[T] with output(self, logger) {
@@ -34,14 +35,16 @@ pub impl[T : Show] Show for Interval[T] with output(self, logger) {
 
 ///|
 /// The main immutable interval tree container
+#derive(Debug)
 pub(all) struct T[V, D] {
   root : Node[V, D]? // 根节点
   size : Int // 区间数量
   options : IntervalOptions // 区间操作选项
-} derive(Debug)
+}
 
 ///|
 /// Internal node structure for the immutable interval tree
+#derive(Eq, Debug)
 pub(all) struct Node[V, D] {
   interval : Interval[V] // 存储的区间
   data : D // 与区间关联的数据
@@ -49,7 +52,7 @@ pub(all) struct Node[V, D] {
   left : Node[V, D]? // 左子树
   right : Node[V, D]? // 右子树
   height : Int // 节点高度，用于平衡
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl[V : Show, D : Show] Show for Node[V, D] with output(self, logger) {
@@ -81,12 +84,13 @@ pub impl[V : Show, D : Show] Show for Node[V, D] with output(self, logger) {
 
 ///|
 /// Represents the type of interval: closed [a,b], open (a,b), or half-open [a,b) or (a,b]
+#derive(Eq, Debug)
 pub(all) enum IntervalType {
   Closed // [a,b] - 包含两个端点
   Open // (a,b) - 不包含任何端点
   LeftClosed // [a,b) - 包含左端点，不包含右端点
   RightClosed // (a,b] - 不包含左端点，包含右端点
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl Show for IntervalType with output(self, logger) {
@@ -100,10 +104,11 @@ pub impl Show for IntervalType with output(self, logger) {
 
 ///|
 /// Result of an interval query, containing the interval and associated data
+#derive(Eq, Debug)
 pub(all) struct IntervalMatch[T, D] {
   interval : Interval[T] // 匹配的区间
   data : D // 关联的数据
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl[T : Show, D : Show] Show for IntervalMatch[T, D] with output(
@@ -119,10 +124,11 @@ pub impl[T : Show, D : Show] Show for IntervalMatch[T, D] with output(
 
 ///|
 /// Options for interval operations
+#derive(Eq, Debug)
 pub(all) struct IntervalOptions {
   interval_type : IntervalType // 区间类型，默认为闭区间
   allow_duplicates : Bool // 是否允许重复区间，默认为false
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl Show for IntervalOptions with output(self, logger) {
